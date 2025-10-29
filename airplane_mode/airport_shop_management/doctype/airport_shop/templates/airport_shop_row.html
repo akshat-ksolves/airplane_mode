@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Kanban View for Airport Shops</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/design.css"/>
+</head>
+<body>
+<div class="card w-220 p-20 m-10 pointer hover-shadow">
+	<header class="text-center text-bold fs-16 mb-15">
+		<span class="text-primary-700">{{ doc.title or doc.name }}</span>
+	</header>
+	<section class="fs-14 fw-semibold mb-20">
+		<p>Tenant:
+			{% set contract = frappe.get_all("Shop Contract", filters={"shop": doc.name},
+			fields=["tenant"]) -%}
+			{% if contract %}
+			{{ contract[0].tenant }}
+			{% else %}
+			Not Available
+			{% endif %}
+		</p>
+		<p>Status: {{ doc.status }}</p>
+		<p>Rent Amount: ₹ {{ doc.rent_amount }}</p>
+		<p>Shop Area: {{ doc.area_sq_ft }} sq ft</p>
+	</section>
+	<footer class="text-center">
+		<a href="/{{ doc.route | e }}" class="btn btn-link">View Details</a>
+	</footer>
+</div>
+</body>
+</html>

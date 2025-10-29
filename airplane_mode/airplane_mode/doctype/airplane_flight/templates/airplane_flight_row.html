@@ -1,0 +1,65 @@
+<div class="flight-list">
+    <div class="flight-item">
+        <div class="flight-header">
+            {% set airline_code = doc.name.split('-')[0] %}
+            {% set airline = frappe.db.get_value("Airline", airline_code, "name") %}
+            <span class="flight-name">{{ airline }}</span>
+            <span>{{ doc.source_airport_code }} → {{ doc.destination_airport_code }}</span>
+        </div>
+        <div class="flight-details">
+            <span>{{ frappe.utils.format_date(doc.date_of_departure, "d MMM,YYYY") }}|</span>
+            <span>{{ doc.time_of_departure }}|</span>
+            <span>{{ frappe.utils.format_duration(doc.duration) }}</span>
+        </div>
+        <a href="/{{ doc.route }}" class="view-flight">View Flight</a>
+    </div>
+</div>
+
+<!-- CSS Styles -->
+<style>
+    .flight-list {
+        padding: 20px;
+        max-width: 800px;
+        box-sizing: border-box;
+    }
+
+    .flight-item {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .flight-header {
+        font-size: 1.2em;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .flight-name {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .flight-details {
+        font-size: 1em;
+        color: #555;
+        margin-top: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .view-flight {
+        display: inline-block;
+        margin-top: 10px;
+        color: #007BFF;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>

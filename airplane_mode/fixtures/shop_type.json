@@ -1,0 +1,23 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 0,
+  "modified": "2025-10-23 15:24:50.911395",
+  "name": "Stall"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 0,
+  "modified": "2025-10-23 15:24:59.559950",
+  "name": "Walk-through"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Shop Type",
+  "enabled": 1,
+  "modified": "2025-10-23 15:35:36.082685",
+  "name": "Normal"
+ }
+]

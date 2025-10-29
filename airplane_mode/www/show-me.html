@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Me Colors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+        .rectangle {
+            width: 300px;
+            height: 150px;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    {% set color = frappe.form_dict.color if frappe.form_dict.color else 'black' %}
+    <div class="rectangle" style="background-color: {{ color }};"></div>
+</body>
+</html>

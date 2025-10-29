@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Shop Details</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/design.css"/>
+</head>
+<body>
+
+<main class="flex center">
+	<div class="card">
+		<header class="text-center">
+			<h2>Shop Details</h2>
+		</header>
+
+		<section>
+			<div class="text-center m-b-20">
+				<img src="{{ doc.shop_image }}" alt="Shop Image" class="img-responsive"/>
+			</div>
+
+			<div class="record-detail">
+				<strong class="fw-semibold">Shop:</strong>
+				<span class="text-normal">{{ doc.title or doc.name }}</span>
+			</div>
+			<div class="record-detail">
+				<strong class="fw-semibold">Tenant:</strong>
+				<span>
+					{% set contract = frappe.get_all("Shop Contract", filters={"shop": doc.name},
+					fields=["tenant"]) -%}
+					{% if contract %}
+					{{ contract[0].tenant }}
+					{% else %}
+					Not Available
+					{% endif %}
+				</span>
+			</div>
+			<div class="record-detail">
+				<strong class="fw-semibold">Status:</strong>
+				<span class="text-normal">{{ doc.status }}</span>
+			</div>
+			<div class="record-detail">
+				<strong class="fw-semibold">Area (sq ft):</strong>
+				<span class="text-normal">{{ doc.area_sq_ft }} sq ft</span>
+			</div>
+			<div class="record-detail">
+				<strong class="fw-semibold">Rent Amount:</strong>
+				<span class="text-normal">₹ {{ doc.rent_amount }}</span>
+			</div>
+
+			<hr/>
+
+			<footer class="text-center m-t-20">
+				<a class="button"
+				   href="/shop-lead/new?shop={{doc.name}}&airport={{doc.airport}}&airport_code={{doc.airport_code}}">
+					Raise Enquiry
+				</a>
+			</footer>
+		</section>
+	</div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<div style="max-width: 800px; padding: 20px;">
+	<!-- Flight Name -->
+	<h1 style="font-size: 2.5em; font-weight: bold; margin-bottom: 20px;">
+		{{ doc.title or doc.name }}
+	</h1>
+
+	<!-- Flight Details Section -->
+	<div
+		style="border: 1px solid #ddd; padding: 20px; background-color: #f9f9f9; border-radius: 8px; font-family: 'Arial', sans-serif;">
+		<h2 style="font-size: 1.8em; color: #333; margin-bottom: 15px;">Flight Details</h2>
+
+		{% set airline_code = doc.name.split('-')[0] %}
+		{% set airline = frappe.db.get_value("Airline", airline_code, "name") %}
+		<p style="font-size: 1.2em; color: #555;">
+			<strong>Airline:</strong> {{ airline |e }}
+		</p>
+
+		<p style="font-size: 1.2em; color: #555;">
+			{{ doc.source_airport_code |e }} → {{ doc.destination_airport_code |e }}
+		</p>
+
+		<p style="font-size: 1.2em; color: #555;">
+			{{ frappe.utils.format_date(doc.date_of_departure, "d/MM/YYYY") }}
+			{{ doc.time_of_departure |e }}
+		</p>
+
+		<p style="font-size: 1.2em; color: #555;">
+			{{ frappe.utils.format_duration(doc.duration) }}
+		</p>
+
+		<div style="text-align: center; margin-top: 30px;">
+			<a href="/airplane-ticket-web-form/new?flight={{doc.name}}&flight_price=10000"
+			   style="background-color: #007BFF; color: white; padding: 15px 30px; text-decoration: none; font-weight: bold; border-radius: 5px; font-size: 1.1em;">
+				Book Flight
+			</a>
+		</div>
+	</div>
+</div>
+
+<!-- this is a sample default web page template -->

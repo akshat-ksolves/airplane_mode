@@ -1,0 +1,33 @@
+{
+ "cards": [],
+ "charts": [
+  {
+   "chart": "Revenue By Airline",
+   "width": "Half"
+  },
+  {
+   "chart": "Revenue By Airline New",
+   "width": "Half"
+  },
+  {
+   "chart": "Revenue By Airline New -2",
+   "width": "Half"
+  },
+  {
+   "chart": "Revenue By Airline New - 3",
+   "width": "Half"
+  }
+ ],
+ "creation": "2025-10-17 14:13:33.297079",
+ "dashboard_name": "Revenue By Airline",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2025-10-17 15:41:24.095608",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Revenue By Airline",
+ "owner": "Administrator"
+}
