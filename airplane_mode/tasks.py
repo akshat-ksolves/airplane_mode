@@ -3,9 +3,9 @@ from frappe import get_single_value
 from frappe.utils import getdate, nowdate, add_days
 from datetime import datetime, date
 
-'''For Rent Due Reminder'''
 
 def rent_due_reminder():
+	'''For Rent Due Reminder'''
 	# Get the current month and year
 	is_mail_enabled = get_single_value("Rent Reminder Settings", "enabledisable_rent_reminder")
 	if is_mail_enabled:
@@ -51,8 +51,8 @@ def send_rent_due_email(tenant, shop, rent_due_date):
 	)
 
 
-"""Generate Rent Payment entries monthly for all occupied Airport Shops"""
 def generate_monthly_rent_records():
+	"""Generate Rent Payment entries monthly for all occupied Airport Shops"""
 	shops = frappe.get_all("Airport Shop", filters={"status": "Occupied"}, fields=["name", "tenant", "rent_amount"])
 
 	for shop in shops:

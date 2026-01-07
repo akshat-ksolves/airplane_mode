@@ -6,6 +6,8 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "section_break_krgr",
+  "profile_image",
   "airline",
   "column_break_xzlq",
   "designation",
@@ -72,12 +74,22 @@
    "in_list_view": 1,
    "label": "Name",
    "reqd": 1
+  },
+  {
+   "fieldname": "profile_image",
+   "fieldtype": "Attach Image",
+   "label": "Profile Image",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_krgr",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-10-24 15:47:28.362991",
+ "modified": "2025-10-31 14:38:19.683425",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Employees",
